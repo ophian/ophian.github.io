@@ -773,8 +773,7 @@ Webserver-Optionen zu setzen, und gibt Ihnen damit mehr Flexibilität.</p>
 <p>Serendipity setzt in seiner <code>.htaccess</code>-Datei (siehe Seite
 <span class="pageref"><a href="#htaccess">htaccess</a></span>) die
 Optionen <code>session.use_trans_sid</code> (Seite
-<span class="pageref"><a href="#session-trans-sid">session-trans-sid</a></span>) und <code>register_globals</code> (Seite
-<span class="pageref"><a href="#register-globals">register-globals</a></span>). Bei der Benutzung des Apache-Moduls
+<span class="pageref"><a href="#session-trans-sid">session-trans-sid</a></span>). Bei der Benutzung des Apache-Moduls
 <code>mod_rewrite</code> kommen auch die Optionen <code>RewriteEngine</code>,
 <code>RewriteBase</code> und <code>RewriteRule</code> zum Einsatz. Die
 <code>.htaccess</code>-Optionen <code>ErrorDocument</code> und <code>DirectoryIndex</code>
@@ -960,51 +959,6 @@ Netzwerk-Ressourcen zu. Nur veraltete Plugins erfordern
 möglicherweise die Aktivierung dieser Option. Es empfiehlt
 sich, sie zu deaktivieren und nur bei Bedarf zuzuschalten.</p>
 
-<p><span class="label invisible" id="register-globals">register-globals</span>
-<span class="tag-box invisible">
-    <span class="inline-tag">phpini@php.ini!register_globals</span>
-</span>
-<code class="item">php_value register_globals</code>
-wird von Serendipity selbst in der <code>.htaccess</code>-Datei auf
-<code>off</code> gesetzt, kann aber auch in <code>php.ini</code> oder der
-Webserverkonfiguration festgelegt werden;</p>
-
-<p>Wenn diese Variable aktiviert ist, stellt PHP URL-Variablen im globalen
-Namensraum zur Verfügung. Ältere PHP-Programme benötigen diese Option,
-Serendipity greift jedoch nicht auf dieses Feature zurück. Aus
-Sicherheitsgründen ist es daher sehr zu empfehlen, die Option zu deaktivieren,
-sofern sie nicht für andere auf dem Webserver laufende Anwendungen
-benötigt wird.</p>
-
-<p>
-<span class="tag-box invisible">
-    <span class="inline-tag">phpini@php.ini!safe_mode</span>
-</span>
-<code class="item">php_admin_value safe_mode
-php_admin_value safe_mode_include_dir
-php_admin_value safe_mode_gid</code>
-lediglich via <code>php.ini</code> oder
-Webserverkonfiguration änderbar;</p>
-
-<p>
-<span class="tag-box invisible">
-    <span class="inline-tag">Safe Mode (PHP)</span>
-</span>
-<span class="label invisible" id="Safe Mode">Safe Mode</span> PHPs <em>Safe Mode</em> stellt sicher, dass lokale PHP-Anwendungen wie
-Serendipity nur auf die Daten im eigenen Stammverzeichnis zugreifen und
-keine fremden Dateien einbinden können. Obwohl Serendipity mit dieser
-Einschränkung generell funktioniert, hat die Aktivierung dieses Modus
-folgende Nachteile:
-Die Optionen <code>safe_mode_include_dir</code> und <code>safe_mode_gid</code>
-legen fest, auf welche Verzeichnisse ein PHP-Skript Zugriff hat. Solange
-die Benutzerrechte (<em>Permissions</em>) und die Eigentumsverhältnisse
-(<em>Ownership</em>) auf dem Webserver für das
-Serendipity-Installationsverzeichnis korrekt gesetzt sind, lassen sich zB.
-Mediathek-Dateien problemlos hochladen. Ein falsch
-eingerichteter Safe Mode hat zur Folge, dass man mittels FTP oder
-Administrationsoberfläche keine Templates und andere Dateien hochladen und
-keine Bilder im Nachhinein löschen oder bearbeiten kann.</p>
-
 <p>
 <span class="tag-box invisible">
     <span class="inline-tag">phpini@php.ini!open_basedir</span>
@@ -1172,7 +1126,6 @@ folgt aus:</p>
 <pre class="snippet"><code id="snippet-htaccess" class="conf">#&nbsp;BEGIN&nbsp;s9y<br>
 DirectoryIndex&nbsp;/serendipity/index.php<br>
 php_value&nbsp;session.use_trans_sid&nbsp;0<br>
-php_value&nbsp;register_globals&nbsp;off<br>
 <br>
 &lt;Files&nbsp;*.tpl.php&gt;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;deny&nbsp;from&nbsp;all<br>
@@ -1205,8 +1158,8 @@ Eintrag <code>ErrorDocument 404 /serendipity/index.php</code>. Die darin genannt
 dient als Weiterleitungsziel für alle virtuellen URLs, auch bei der Verwendung
 von <code>mod_rewrite</code>.</p>
 
-<p>Die nächsten beiden Zeilen deaktivieren die PHP-Einstellungen
-<code>session.use_trans_sid</code> und <code>register_globals</code>.</p>
+<p>Die nächste Zeile deaktiviert die PHP-Einstellung
+<code>session.use_trans_sid</code>.</p>
 
 <p>Zuletzt folgen mehrere Abschnitte, die den Zugriff auf interne
 Serendipity-Dateien (<code>*.tpl.php</code>, <code>*.tpl</code>, <code>*.sql</code>,
@@ -1221,7 +1174,6 @@ gezeigte:</p>
 ErrorDocument&nbsp;404&nbsp;/serendipity/index.php<br>
 DirectoryIndex&nbsp;/serendipity/index.php<br>
 php_value&nbsp;session.use_trans_sid&nbsp;0<br>
-php_value&nbsp;register_globals&nbsp;off<br>
 <br>
 RewriteEngine&nbsp;On<br>
 RewriteBase&nbsp;/serendipity/<br>

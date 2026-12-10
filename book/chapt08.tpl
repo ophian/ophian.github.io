@@ -1116,9 +1116,8 @@ jedoch erhöhen lassen.</span>
         und alle enthaltenen Zeilen mit einer Raute (#)
         deaktivieren. Aktivieren Sie nun jede Zeile für sich und prüfen Sie nach jeder
         einzelnen aktivierten Zeile, ob Ihr Blog noch aufgerufen werden kann.
-        Meist finden Sie so heraus, dass eine
-        Zeile wie <code>ErrorDocument 404 index.php</code> oder <code>php_value
-        register_globals Off</code> in der <code>.htaccess</code>-Datei bei Ihnen nicht erlaubt
+        Meist finden Sie so heraus, dass eine Zeile wie <code>ErrorDocument 404 index.php</code>
+        in der <code>.htaccess</code>-Datei bei Ihnen nicht erlaubt
         ist. Weitere Informationen zur <code>.htaccess</code> lesen Sie auf Seite
         <span class="pageref"><a href="#htaccess">htaccess</a></span>.
     </span>
